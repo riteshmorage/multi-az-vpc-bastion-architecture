@@ -1,0 +1,6 @@
+#!/bin/bash
+# Private Web Server Configuration Script
+yum install -y httpd
+systemctl start httpd
+systemctl enable httpd
+echo "<h1>Private Web Server Running!</h1><p>Server is in private subnet AZ-1</p>" > /var/www/html/index.html
