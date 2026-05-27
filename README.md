@@ -203,31 +203,6 @@ All resources were provisioned using AWS CLI, following an Infrastructure as Cod
 
 ---
 
-## Interview Questions This Project Answers
-
-**1. How do you secure private resources in AWS?**
-Place them in private subnets with no public IP addresses, accessible only through a Bastion Host. The private route table has no IGW route, making the resources unreachable from the internet.
-
-**2. What is Security Group chaining?**
-Referencing one security group in another security group's inbound rules. Instead of managing IP addresses, the private server trusts traffic originating from the bastion-sg. This enables dynamic access control — if the bastion instance changes, the chain automatically updates.
-
-**3. NAT Instance vs NAT Gateway?**
-NAT Gateway is a fully managed AWS service that scales automatically and costs approximately $32/month. NAT Instance is a self-managed EC2 instance configured with IP forwarding and iptables, eligible for the free tier. NAT Gateway is recommended for production; NAT Instance works well for development and learning.
-
-**4. How does a private instance access the internet?**
-The private route table directs 0.0.0.0/0 traffic to the NAT Instance in the public subnet. The NAT Instance forwards the request to the Internet Gateway, which sends it to the internet. Return traffic follows the reverse path back to the private instance.
-
-**5. Why disable Source/Dest check on NAT Instance?**
-By default, EC2 instances check that the source and destination of network traffic matches their own IP. A NAT instance must forward traffic on behalf of other instances, so the traffic's source IP is not the NAT's own IP. Disabling this check allows the NAT to properly forward packets.
-
-**6. What is the purpose of a Bastion Host?**
-A Bastion Host (jump box) is a secure entry point in the public subnet that provides controlled SSH access to private instances. It implements defense-in-depth by ensuring private instances are never directly exposed to the internet, and all access is logged and auditable through the bastion.
-
-**7. How do you achieve high availability in AWS?**
-Distribute resources across multiple Availability Zones. Each AZ is an isolated data center with independent power, cooling, and networking. If one AZ fails, resources in other AZs continue operating. This architecture uses two AZs as the foundation for HA.
-
----
-
 ## Cleanup
 
 To avoid charges when not actively using the project:
